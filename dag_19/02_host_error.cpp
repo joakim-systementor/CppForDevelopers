@@ -14,9 +14,9 @@ int main() {
 
     std::cout << "Accepted 1023\n";
 
-    if (validate_adc(1024) != Status::invalid) {
-        return 1;
+    if (validate_adc(1024) != Status::ok) {
+        return 1; // Här hoppar programmet ur
     }
 
-    std::cout << "Rejected 1024\n";
+    std::cout << "Accepted 1024\n"; // Detta skrivs därför inte ut
 }
