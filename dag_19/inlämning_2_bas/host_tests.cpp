@@ -5,7 +5,7 @@
 int main() {
     AlarmController controller;
 
-    if (controller.update(800) != UpdateResult::ok || !controller.alarm()) {
+    if (controller.update(Reading{800}) != UpdateResult::ok || !controller.alarm()) {
         std::cerr << "FAIL: 800 should turn the alarm on\n";
         return 1;
     }

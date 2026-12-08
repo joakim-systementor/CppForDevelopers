@@ -3,13 +3,15 @@
 
 #include <stdint.h>
 
+#include "Reading.hpp"
+
 enum class UpdateResult { ok, invalid };
 
 class AlarmController {
 public:
-    UpdateResult update(uint16_t raw) {
+    UpdateResult update(Reading reading) {
         // TODO: Validera, respektera aktivbit och tillämpa hysteres.
-        (void)raw;
+        (void)reading;
         return UpdateResult::ok;
     }
 

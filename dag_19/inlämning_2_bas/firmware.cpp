@@ -17,13 +17,13 @@ int main() {
         }
 
         if (pending && adc_ready()) {
-            const uint16_t raw = adc_value();
+            const Reading reading = adc_value();
             pending = false;
 
-            if (controller.update(raw) == UpdateResult::ok) {
+            if (controller.update(reading) == UpdateResult::ok) {
                 led_set(controller.alarm());
                 uart_text("ADC=");
-                uart_number(raw);
+                uart_number(reading.raw);
                 uart_text(" status=");
                 uart_number(controller.status());
                 uart_text("\r\n");

@@ -10,7 +10,7 @@ CXXFLAGS = -mmcu=$(MCU) -DF_CPU=16000000UL -std=c++17 -Os -Wall -Wextra -fno-exc
 all: build-avr/$(TARGET).hex
 	$(AVR_SIZE) -A build-avr/$(TARGET).elf
 
-build-avr/$(TARGET).elf: $(TARGET).cpp UnoBoard.hpp AlarmController.hpp
+build-avr/$(TARGET).elf: $(TARGET).cpp UnoBoard.hpp AlarmController.hpp Reading.hpp
 	mkdir -p build-avr
 	$(AVR_CXX) $(CXXFLAGS) -c $< -o build-avr/$(TARGET).o
 	$(AVR_CXX) -mmcu=$(MCU) build-avr/$(TARGET).o -o $@

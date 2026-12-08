@@ -1,6 +1,6 @@
 # Startmaterial för uppgift 2
 
-Kopiera hela startmappen till ditt eget projekt. [AlarmController.hpp](AlarmController.hpp) innehåller ett gränssnitt med oifyllda regler. [firmware.cpp](firmware.cpp) använder den färdiga registerhjälpen från dag 18 och anropar klassen. Bygg- och kopplingsfilerna finns i mappen. Läs [uppgiftskraven](../../material/inlamning_2.md).
+Kopiera hela startmappen till ditt eget projekt. I [Reading.hpp](Reading.hpp) finns en struct för råvärdet. Ersätt de tillfälliga returvärdena i båda jämförelseoperatorerna och testa lika och olika mätningar. Validera `reading.raw` i `AlarmController::update`. [AlarmController.hpp](AlarmController.hpp) innehåller ett gränssnitt med oifyllda regler. [firmware.cpp](firmware.cpp) använder den färdiga registerhjälpen från dag 18 och anropar klassen. Bygg- och kopplingsfilerna finns i mappen. Läs [uppgiftskraven](../../material/inlamning_2.md).
 
 Kärnan och firmwaren hålls C++17-kompatibla. Datortestet använder kursens C++23-bygge. Implementera grundlösningen med funktionerna från C++17-spåret; eventuella C++20- eller C++23-varianter hör till valbara tillägg efter grundlösningen.
 

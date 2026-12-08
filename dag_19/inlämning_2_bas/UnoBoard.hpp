@@ -4,6 +4,8 @@
 #include <avr/io.h>
 #include <stdint.h>
 
+#include "Reading.hpp"
+
 #if F_CPU != 16000000UL
 #error This example requires an Uno R3 with a 16 MHz clock
 #endif
@@ -35,11 +37,11 @@ inline bool adc_ready() {
     return (ADCSRA & _BV(ADSC)) == 0;
 }
 
-inline uint16_t adc_value() {
+inline Reading adc_value() {
     // Läs låg byte först så att de två byten hör till samma mätning.
     const uint8_t low = ADCL;
     const uint8_t high = ADCH;
-    return static_cast<uint16_t>((uint16_t{high} << 8) | low);
+    return Reading{static_cast<uint16_t>((uint16_t{high} << 8) | low)};
 }
 
 inline void timer_init() {
