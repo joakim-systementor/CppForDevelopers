@@ -2,7 +2,7 @@
 
 Kopiera hela startmappen till ditt eget projekt. [AlarmController.hpp](AlarmController.hpp) innehåller ett gränssnitt med oifyllda regler. [firmware.cpp](firmware.cpp) använder den färdiga registerhjälpen från dag 18 och anropar klassen. Bygg- och kopplingsfilerna finns i mappen. Läs [uppgiftskraven](../../material/inlamning_2.md).
 
-Kärnan och firmwaren hålls C++11-kompatibla. Datortestet använder kursens C++23-bygge. Implementera grundlösningen med funktionerna från C++17-spåret; eventuella C++20- eller C++23-varianter hör till valbara tillägg efter grundlösningen.
+Kärnan och firmwaren hålls C++17-kompatibla. Datortestet använder kursens C++23-bygge. Implementera grundlösningen med funktionerna från C++17-spåret; eventuella C++20- eller C++23-varianter hör till valbara tillägg efter grundlösningen.
 
 ## Kör första testet på datorn
 
@@ -26,7 +26,5 @@ make
 ```
 
 Makefile visar kommandona när ett mål byggs. Kompilering ger en objektfil; länkning med `-mmcu=atmega328p` ger ELF; `avr-objcopy -O ihex` ger HEX. Kör `make -B` om du behöver bygga om samtliga steg med den fastställda verktygskedjan. `-Os` optimerar främst storlek. `-fno-exceptions` är kursens val för firmware. Filerna skrivs till `build-avr/`. Se [GCC:s AVR-flaggor](https://gcc.gnu.org/onlinedocs/gcc/AVR-Options.html).
-
-**Verifieringsstatus:** Utbildaren behöver fortfarande provköra AVR-bygget och firmwareuppladdningen med den valda versionen.
 
 Den lokalt byggda filen är `build-avr/firmware.hex`. Följ [webbflödet från dag 18](../../dag_18/Kodguide.md#kör-i-webbsimulatorn). Startklassen ger inget fungerande larm förrän du implementerat reglerna.
